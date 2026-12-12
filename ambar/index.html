@@ -151,6 +151,16 @@ nav.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--
   <details class="card"><summary><b>Ruta del 5K: qué hacer cuando pasa el último corredor</b></summary><ul style="margin:8px 0 0;padding-left:20px" id="fase2"></ul></details>
   <h2 style="margin-top:22px">Ubicaciones</h2>
   <div id="locs"></div>
+  <h2 style="margin-top:22px">Letreros del 5K</h2>
+  <p class="muted">Puntos exactos donde va cada letrero de señalización y el punto de hidratación.</p>
+  <div id="signs"></div>
+  <div class="card"><b style="color:var(--am)">Importante</b>
+    <ul style="margin:6px 0 0;padding-left:20px">
+      <li>Respetar la ubicación de cada letrero.</li>
+      <li>Asegurar su correcta visibilidad para los deportistas.</li>
+      <li>Verificar que las flechas estén orientadas según el sentido del recorrido.</li>
+      <li>Dejar operativo el punto de hidratación.</li>
+    </ul></div>
 </section>
 
 <section id="v-central" class="hide">
@@ -296,6 +306,8 @@ const START = {Running:'08:00','Natación':'09:00',Paddle:'10:30'};
 const LOCS = [['Parque El Tablista','Salida y meta 5K · festival · embarque de buses','https://maps.app.goo.gl/BcxbecmWPzLJokH7A'],
  ['Punto de buses · competencia en playa','Bajada para natación y paddle (Playa Sur)','https://maps.app.goo.gl/musN3HfyzSZC1NW29'],
  ['Punto de recojo','Referencia de Operaciones','https://maps.app.goo.gl/t1ZgaHZKvZVmq4ub7']];
+const SIGNS = [['1','Letrero 1 km','https://maps.app.goo.gl/t2G2tocfkRLFTVED6'],['2','Letrero 2 km','https://maps.app.goo.gl/d9rBwMHycEi2WCNj8'],['3','Letrero 3 km','https://maps.app.goo.gl/Tpv5N79FKEHjZAb1A'],['4','Letrero 4 km','https://maps.app.goo.gl/zHjf62qvAxKNokm37'],['5','Letrero 5 km','https://maps.app.goo.gl/wifQVxSRLxinfQyB7'],['💧','Punto de hidratación','https://maps.app.goo.gl/UEXrJvFWRDmEh3899']];
+const KMC = {'1':'#8E44EC','2':'#2BB3A0','3':'#3A55E0','4':'#F2D33A','5':'#F28C38'};
 const EM = [['Médico del evento · ambulancia','Carlos Westri','968422973'],['SAMU · urgencias médicas','Línea nacional','106'],['Bomberos','Línea nacional','116'],['Policía Nacional','Línea nacional','105'],['Defensa Civil','Línea nacional','115']];
 const ORG = [['Producción general · Running 5K','Brandon Castellanos','960515630'],['Natación y paddle · área acuática','Jorge Lajara','926388030'],['Coordinación de voluntarios','Francesco','958718779'],['Director de Operaciones · buses','Gerardo Ramírez','958353892'],['Apoyo móvil de ruta','Nicolás Ríos','960682160']];
 const FASE2 = ['El voluntario del punto 1 pasa a cubrir el 14','Punto 4 → parte baja del km 4','Punto 5 → unión km 4 / km 5','Puntos 6 a 9 → recojo de vallas desde el punto 4 hasta la curva 11–12','Puntos 10 a 12 → bajan a Playa Sur a apoyar natación','Puntos 2, 3 y 13 → se quedan hasta el cierre','Malecón 12 → 14: sin vallas; lo barre el grupo de recojo'];
@@ -315,6 +327,7 @@ function renderTL(){
   $('#tl').innerHTML = TL.map((r,i)=>`<li class="${r[2]===1?'big':''} ${r[2]==='bus'?'bus':''} ${isDay&&i===cur?'now':''} ${isDay&&i<cur?'past':''}"><b>${r[0]}</b><span>${esc(r[1])}</span></li>`).join('');
 }
 $('#locs').innerHTML = LOCS.map(l=>`<a class="card" style="display:block;color:var(--ink);text-decoration:none" href="${l[2]}" target="_blank" rel="noopener"><b>${esc(l[0])}</b><div class="muted">${esc(l[1])}</div><span style="color:var(--am);font-weight:700">Abrir en Google Maps →</span></a>`).join('');
+$('#signs').innerHTML = SIGNS.map(g=>`<a class="card" style="display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none;margin:8px 0" href="${g[2]}" target="_blank" rel="noopener"><span style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none;background:${KMC[g[0]]||'#2F7FA8'};color:${g[0]==='4'?'#052F35':'#fff'}">${g[0]}</span><span style="flex:1"><b>${esc(g[1])}</b><br><span style="color:var(--am);font-weight:700;font-size:14px">Abrir en Google Maps →</span></span></a>`).join('');
 const cItem = (c,ic) => `<a class="c" href="tel:${tel(c[2])}"><i>${ic}</i><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span><em>${esc(c[2].replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3'))}</em></a>`;
 $('#c-em').innerHTML = EM.map(c=>cItem(c,'!')).join('');
 $('#c-org').innerHTML = ORG.map(c=>cItem(c,c[1][0])).join('');
